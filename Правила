@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Правила посещения — Gameplay</title>
+<style>
+  :root{
+    --bg:#0d0a14;
+    --bg2:#151020;
+    --card:#1a1426;
+    --purple:#a855f7;
+    --green:#7dffb3;
+    --text:#ece6f7;
+    --muted:#a99fc4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background-color:var(--bg);
+    background-image: 
+      linear-gradient(rgba(168,85,247,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,85,247,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color:var(--text);line-height:1.6;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    min-height:100vh;
+    padding:100px 20px 40px;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:900px;margin:0 auto;width:100%}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(13,10,20,.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(168,85,247,.25);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{
+    font-weight:800;font-size:22px;letter-spacing:2px;
+    background:linear-gradient(90deg,var(--purple),var(--green));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nav-links{display:flex;gap:20px;list-style:none}
+  .nav-links a{color:var(--muted);font-size:15px;transition:.2s}
+  .nav-links a:hover{color:var(--green)}
+
+  .main-content {
+    width: 100%;
+  }
+
+  .text-card {
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(45deg, rgba(168,85,247,.04), rgba(168,85,247,.04) 10px, transparent 10px, transparent 20px);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 16px;
+    padding: 40px 36px;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .text-card:hover {
+    border-color: rgba(125,255,179,.5);
+    box-shadow: 0 0 30px rgba(168,85,247,.15);
+  }
+  .text-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--green));
+  }
+
+  .text-card h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, var(--purple), var(--green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-card .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(168,85,247,.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .text-card .meta .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .rules-content {
+    font-size: 15.5px;
+    color: #d4cce8;
+    line-height: 1.8;
+  }
+
+  .rules-content .intro {
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--purple);
+    background: rgba(168,85,247,.06);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .rules-content ol {
+    list-style: none;
+    counter-reset: rule-counter;
+    padding: 0;
+  }
+
+  .rules-content ol li {
+    counter-increment: rule-counter;
+    position: relative;
+    padding: 14px 0 14px 48px;
+    border-bottom: 1px solid rgba(168,85,247,.1);
+    transition: .2s;
+  }
+  .rules-content ol li:last-child {
+    border-bottom: none;
+  }
+  .rules-content ol li:hover {
+    background: rgba(168,85,247,.05);
+    border-radius: 8px;
+    padding-left: 52px;
+  }
+  .rules-content ol li::before {
+    content: counter(rule-counter);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(168,85,247,.2), rgba(125,255,179,.15));
+    border: 1px solid rgba(168,85,247,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  .rules-content .highlight {
+    color: var(--green);
+    font-weight: 600;
+  }
+  .rules-content .accent {
+    color: var(--purple);
+    font-weight: 600;
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(168,85,247,.08);
+    border: 1px dashed rgba(168,85,247,.3);
+  }
+  .footer-note strong {
+    color: var(--green);
+  }
+
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .text-card { padding: 28px 20px; }
+    .rules-content ol li { padding-left: 42px; }
+    .rules-content ol li:hover { padding-left: 46px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Gameplay</a>
+    <ul class="nav-links">
+      <li><a href="#rules">Правила</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="main-content">
+  <div class="text-card" id="rules">
+    <h1>Правила посещения клуба</h1>
+    <div class="meta">
+      <span>📋 Обязательно к ознакомлению</span>
+      <span class="dot"></span>
+      <span>🎮 GAMEPLAY</span>
+    </div>
+
+    <div class="rules-content">
+      <p class="intro">Посещая клуб, вы автоматически соглашаетесь с настоящими правилами. Настоящие правила могут быть дополнены администрацией клуба.</p>
+
+      <ol>
+        <li>Компьютерный клуб «GAMEPLAY» является частным заведением и имеет полное право отказать в посещении клуба любому посетителю без объяснения причин.</li>
+        <li>Администрация клуба имеет право удалить посетителя из клуба без возврата денег при нарушении правил клуба.</li>
+        <li>Посетители в нетрезвом состоянии, в состоянии наркотического опьянения, а также в грязной одежде либо распространяющие резкий запах не обслуживаются и удаляются из клуба.</li>
+        <li>Детям до 16 лет разрешается посещать клуб <span class="highlight">с 8:00 до 23:00</span>. При непредставлении документов (любой оригинал документа с фотокарточкой) посетитель в клуб не допускается.</li>
+        <li>Запрещается класть на столы/кресла тяжёлые предметы и вещи.</li>
+        <li>Владельцы и персонал компьютерного клуба GAMEPLAY не несут ответственности за оставленные без присмотра личные вещи на территории клуба.</li>
+        <li>В клубе не производится возврат денег за оплаченную услугу по требованию посетителя, однако в случае наступления форс-мажорных обстоятельств (обстоятельств непреодолимой силы, в том числе временного отключения электричества и т.д.), приведших к её неоказанию, возможна компенсация в эквивалентном размере.</li>
+        <li>Запрещается спать за компьютером, даже при наличии оплаченного времени.</li>
+        <li>Доступ к сайтам, содержимое которых противоречит законодательству РФ, запрещается. В спорных случаях окончательное решение о запрете доступа к тому или иному ресурсу принимается администрацией клуба.</li>
+        <li>Запрещается оскорблять других посетителей, а также администраторов в устной и письменной форме.</li>
+        <li>На территории клуба запрещается курение сигарет/электронных сигарет/употребление иных табачных изделий, включая системы нагревания табака, снюс, насвай и другие виды бездымного табака.</li>
+        <li>Запрещается распивать алкогольные напитки на территории клуба, а также употреблять любые наркотические вещества.</li>
+        <li>Запрещается мусорить в клубе и на прилегающей территории.</li>
+        <li>Если в результате действий клиента клуб понёс материальный ущерб, то клиент обязан полностью компенсировать этот ущерб.</li>
+        <li>Файлы клиентов на компьютерах клуба сохраняются до окончания арендованного времени. Дальнейшая их сохранность не гарантируется.</li>
+        <li>Клуб не несёт ответственности за функционирование игровых серверов в сети Интернет и возникновение ошибок в используемом ПО и/или компьютерных играх, не связанных с функционалом клуба.</li>
+        <li>Администратор обязан оказывать помощь клиенту в случае возникновения технических проблем.</li>
+        <li>Администратор не обязан обучать клиента работе с компьютером, а также работе с конкретными программами и играми.</li>
+        <li>Клиент обязан выполнять указания администратора, касающиеся соблюдения настоящих правил, правил безопасности и технических условий эксплуатации компьютера.</li>
+        <li>Клиент не имеет права самостоятельно передвигать мониторы, системные блоки, разъединять составные части компьютера и сети, прикасаться к элементам электросети, питающей компьютеры и сетевые устройства.</li>
+        <li>Клиент не имеет права изменять настройки операционной системы, устанавливать и удалять программы, осуществлять иное несанкционированное вмешательство в работу компьютера и сети.</li>
+        <li>В клубе запрещено использование чит-кодов, кейлоггеров и иного специального мошеннического и шпионского ПО, а также действия, запрещённые правилами Steam, RIOT, Battle.net, EA, VK Play, Epic Games и других игровых платформ.</li>
+        <li>Клиент имеет право оставить предварительную заявку у администратора клуба на установку необходимой игры и программы, если её нет среди установленных, при этом администратор вправе отказать в установке при отсутствии технической возможности или иной причине.</li>
+        <li>Запрещено самостоятельно скачивать из сети Интернет, с flash-накопителей любые файлы без предварительного согласования с администратором и получения от него разрешения.</li>
+        <li>Учётная запись пользователя в системе клуба может быть использована только её владельцем. Запрещается передавать учётные данные аккаунта третьим лицам, а также оставлять открытую сессию на компьютере для пользования другим посетителем.</li>
+        <li>Запрещается самостоятельно отключать от одного ПК и подключать к другому ПК периферию (мышку, наушники, клавиатуру, монитор), перекладывать коврики для мышей.</li>
+        <li>Клиент имеет право использовать во время аренды ПК свои личные девайсы (мышку, клавиатуру, наушники).</li>
+        <li>Запрещается самостоятельно переставлять мебель в клубе.</li>
+        <li>Запрещается пересаживаться на свободные компьютеры в клубе без согласования с администратором.</li>
+        <li>Запрещается осуществлять какую-либо торговую деятельность.</li>
+        <li>Запрещается посещение клуба с животными.</li>
+      </ol>
+    </div>
+
+    <div class="footer-note">
+      ✨ <strong>GAMEPLAY</strong> — играй с комфортом и уважай окружающих
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
